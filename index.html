@@ -4,19 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#020817">
-  <meta name="description" content="WPlay Entretenimento. Seu entretenimento começa aqui.">
+  <meta name="theme-color" content="#030817">
+  <meta name="description" content="WPlay Entretenimento — seu entretenimento começa aqui.">
   <title>WPlay Entretenimento</title>
 
   <style>
     :root {
-      --azul: #00aaff;
-      --ciano: #00e5ff;
-      --roxo: #8b5cff;
-      --branco: #f7fbff;
-      --cinza: #b8c8dc;
-      --fundo: #020817;
-      --painel: #07152b;
+      --blue: #087cff;
+      --cyan: #00e5ff;
+      --purple: #754cff;
+      --white: #f5f9ff;
+      --muted: #a8b8d0;
+      --bg: #030817;
+      --panel: #08152c;
     }
 
     * {
@@ -31,10 +31,10 @@
 
     body {
       font-family: Arial, Helvetica, sans-serif;
-      color: var(--branco);
+      color: var(--white);
       background:
-        radial-gradient(ellipse at 50% 20%, #09254b 0%, transparent 48%),
-        linear-gradient(180deg, #020817, #031126 55%, #020817);
+        radial-gradient(ellipse at 50% 5%, rgba(0, 100, 255, .22), transparent 38%),
+        linear-gradient(180deg, #030817 0%, #06152e 48%, #020611 100%);
       overflow-x: hidden;
     }
 
@@ -43,323 +43,467 @@
       text-decoration: none;
     }
 
-    .raios {
+    .lightning {
       position: fixed;
       inset: 0;
-      pointer-events: none;
       z-index: -1;
+      pointer-events: none;
       opacity: .22;
       background:
-        linear-gradient(115deg, transparent 44%, #008cff 45%, transparent 46%),
-        linear-gradient(65deg, transparent 68%, #00d9ff 69%, transparent 70%);
-      filter: blur(2px);
+        linear-gradient(115deg, transparent 47%, rgba(0, 153, 255, .7) 47.2%, transparent 47.6%),
+        linear-gradient(68deg, transparent 71%, rgba(0, 225, 255, .5) 71.2%, transparent 71.6%);
+      filter: blur(1px);
     }
 
     .container {
-      width: min(1200px, 92%);
+      width: min(1160px, 92%);
       margin: auto;
     }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(2, 8, 23, .88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(0, 170, 255, .25);
+      z-index: 20;
+      background: rgba(3, 8, 23, .88);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(0, 174, 255, .22);
     }
 
-    .topo {
-      min-height: 82px;
+    .nav {
+      min-height: 84px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
     }
 
-    .logo {
+    .brand {
       display: inline-flex;
       flex-direction: column;
       line-height: 1;
-      font-size: 31px;
       font-weight: 900;
+      font-size: 34px;
       letter-spacing: -2px;
-      text-shadow: 0 0 18px rgba(0, 170, 255, .5);
+      text-shadow: 0 0 20px rgba(0, 153, 255, .45);
     }
 
-    .logo .w {
-      color: var(--azul);
+    .brand-main {
+      display: flex;
+      align-items: center;
     }
 
-    .logo .play {
-      color: white;
+    .brand-w {
+      color: #078cff;
     }
 
-    .logo small {
-      font-size: 10px;
+    .brand-play {
+      color: #fff;
+    }
+
+    .brand small {
+      color: var(--cyan);
+      font-size: 9px;
       letter-spacing: 5px;
-      color: var(--ciano);
       text-align: center;
-      margin-top: 7px;
+      margin-top: 8px;
+    }
+
+    .play-mark {
+      color: var(--cyan);
+      font-size: 23px;
+      margin-left: 5px;
+      text-shadow: 0 0 12px var(--cyan);
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 28px;
-      color: var(--cinza);
+      gap: 30px;
+      color: #c2d1e7;
       font-size: 14px;
     }
 
-    nav a:hover {
-      color: var(--ciano);
+    nav a {
+      transition: color .2s;
     }
 
-    .botao {
+    nav a:hover {
+      color: var(--cyan);
+    }
+
+    .button {
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      padding: 14px 24px;
-      border-radius: 9px;
+      gap: 9px;
+      padding: 15px 25px;
+      border-radius: 8px;
       color: white;
-      font-weight: bold;
-      background: linear-gradient(100deg, #007bff, #00c8ff);
-      box-shadow: 0 0 22px rgba(0, 170, 255, .3);
+      font-weight: 800;
+      background: linear-gradient(105deg, #006eff, #00cfff);
+      box-shadow: 0 0 24px rgba(0, 153, 255, .35);
       transition: .25s;
     }
 
-    .botao:hover {
+    .button:hover {
       transform: translateY(-3px);
-      box-shadow: 0 0 30px rgba(0, 200, 255, .55);
+      box-shadow: 0 0 32px rgba(0, 213, 255, .55);
+    }
+
+    .button-outline {
+      background: transparent;
+      border: 1px solid rgba(0, 210, 255, .65);
+      box-shadow: inset 0 0 15px rgba(0, 150, 255, .08);
     }
 
     .hero {
-      min-height: 590px;
-      display: flex;
+      min-height: 660px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
       align-items: center;
-      position: relative;
-      padding: 90px 0;
+      gap: 35px;
+      padding-top: 65px;
+      padding-bottom: 80px;
     }
 
-    .hero-conteudo {
-      max-width: 720px;
-    }
-
-    .etiqueta {
+    .tag {
       display: inline-block;
-      padding: 9px 15px;
-      border: 1px solid rgba(0, 200, 255, .5);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 210, 255, .4);
+      background: rgba(0, 145, 255, .09);
       border-radius: 30px;
-      color: var(--ciano);
-      font-size: 12px;
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: bold;
       letter-spacing: 2px;
       margin-bottom: 25px;
-      background: rgba(0, 170, 255, .08);
     }
 
     h1 {
-      font-size: clamp(42px, 7vw, 76px);
-      line-height: 1.05;
-      margin-bottom: 25px;
-      letter-spacing: -2px;
+      font-size: clamp(44px, 6vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -3px;
+      margin-bottom: 24px;
     }
 
     h1 span {
-      color: var(--azul);
-      text-shadow: 0 0 25px rgba(0, 170, 255, .45);
+      display: block;
+      color: var(--cyan);
+      text-shadow: 0 0 28px rgba(0, 190, 255, .4);
     }
 
-    .hero p {
-      color: var(--cinza);
-      font-size: 18px;
-      line-height: 1.7;
+    .hero-copy {
       max-width: 570px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
       margin-bottom: 32px;
     }
 
-    .secao {
-      padding: 85px 0;
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
-    .titulo-secao {
+    .visual {
+      min-height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .energy-ring {
+      width: min(360px, 80vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 204, 255, .45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 30px rgba(0, 128, 255, .18),
+        inset 0 0 35px rgba(0, 128, 255, .13);
+      position: relative;
+    }
+
+    .energy-ring::before,
+    .energy-ring::after {
+      content: "";
+      position: absolute;
+      inset: 20px;
+      border: 1px solid rgba(0, 160, 255, .3);
+      border-radius: 50%;
+      transform: rotate(35deg) scaleX(.75);
+    }
+
+    .energy-ring::after {
+      transform: rotate(-35deg) scaleX(.75);
+      border-color: rgba(0, 225, 255, .35);
+    }
+
+    .energy-core {
+      width: 68%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, #0a65c7 0%, #06244f 42%, #030817 75%);
+      box-shadow: 0 0 55px rgba(0, 170, 255, .55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      margin-bottom: 45px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -1px;
     }
 
-    .titulo-secao h2 {
-      font-size: clamp(29px, 4vw, 42px);
-      margin-bottom: 12px;
+    .energy-core span {
+      color: var(--cyan);
     }
 
-    .titulo-secao h2 span {
-      color: var(--azul);
+    .section {
+      padding: 90px 0;
     }
 
-    .titulo-secao p {
-      color: var(--cinza);
-      line-height: 1.6;
+    .section-heading {
+      text-align: center;
+      margin-bottom: 48px;
     }
 
-    .grade {
+    .section-heading .mini {
+      color: var(--cyan);
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: bold;
+      margin-bottom: 13px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      margin-bottom: 13px;
+    }
+
+    .section-heading h2 span {
+      color: var(--cyan);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .features {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 20px;
     }
 
-    .card {
+    .feature {
+      min-height: 220px;
       padding: 30px 22px;
-      border: 1px solid rgba(0, 170, 255, .22);
-      border-radius: 15px;
-      background: linear-gradient(145deg, rgba(10, 31, 59, .95), rgba(4, 13, 30, .95));
+      border-radius: 14px;
+      border: 1px solid rgba(0, 155, 255, .25);
+      background: linear-gradient(145deg, rgba(12, 37, 72, .9), rgba(4, 12, 28, .96));
       transition: .3s;
-      text-align: center;
     }
 
-    .card:hover {
+    .feature:hover {
       transform: translateY(-7px);
-      border-color: var(--ciano);
-      box-shadow: 0 0 25px rgba(0, 170, 255, .2);
+      border-color: var(--cyan);
+      box-shadow: 0 0 26px rgba(0, 153, 255, .2);
     }
 
-    .icone {
-      font-size: 38px;
-      margin-bottom: 18px;
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 20px;
     }
 
-    .card h3 {
+    .feature h3 {
       font-size: 19px;
       margin-bottom: 12px;
     }
 
-    .card p {
-      color: var(--cinza);
+    .feature p {
+      color: var(--muted);
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
-    .planos {
+    .plans {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 360px));
       justify-content: center;
       gap: 25px;
     }
 
-    .plano {
-      padding: 35px 28px;
+    .plan {
+      padding: 36px 28px;
+      text-align: center;
+      border: 1px solid rgba(0, 153, 255, .32);
       border-radius: 16px;
-      border: 1px solid rgba(0, 170, 255, .35);
-      background: linear-gradient(145deg, #0a1c38, #040d1d);
-      text-align: center;
-      box-shadow: 0 0 25px rgba(0, 100, 255, .08);
+      background: linear-gradient(145deg, #0b2041, #040c1c);
+      box-shadow: 0 0 24px rgba(0, 90, 255, .1);
     }
 
-    .plano.destaque {
-      border-color: var(--ciano);
-      box-shadow: 0 0 28px rgba(0, 200, 255, .18);
+    .plan.highlight {
+      border-color: var(--cyan);
+      box-shadow: 0 0 30px rgba(0, 190, 255, .19);
     }
 
-    .plano h3 {
-      font-size: 24px;
+    .plan-label {
+      color: var(--cyan);
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .plan h3 {
+      font-size: 26px;
       margin-bottom: 15px;
     }
 
-    .plano p {
-      color: var(--cinza);
+    .plan p {
+      color: var(--muted);
       line-height: 1.7;
-      margin-bottom: 25px;
+      margin-bottom: 26px;
     }
 
-    .contato {
+    .contact-box {
+      position: relative;
+      overflow: hidden;
+      padding: 70px 25px;
+      border: 1px solid rgba(0, 195, 255, .4);
+      border-radius: 20px;
       text-align: center;
-      padding: 65px 25px;
-      border: 1px solid rgba(0, 170, 255, .3);
-      border-radius: 18px;
-      background: linear-gradient(120deg, rgba(0, 91, 190, .16), rgba(0, 220, 255, .06));
+      background:
+        radial-gradient(ellipse at center, rgba(0, 110, 255, .2), transparent 65%),
+        #07152b;
+      box-shadow: 0 0 35px rgba(0, 115, 255, .12);
     }
 
-    .contato h2 {
-      font-size: clamp(28px, 4vw, 40px);
-      margin-bottom: 15px;
+    .contact-box h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      margin-bottom: 16px;
     }
 
-    .contato p {
-      color: var(--cinza);
+    .contact-box p {
+      color: var(--muted);
       margin-bottom: 28px;
       line-height: 1.7;
     }
 
     footer {
-      margin-top: 80px;
-      padding: 30px 0;
-      border-top: 1px solid rgba(0, 170, 255, .2);
+      border-top: 1px solid rgba(0, 153, 255, .2);
+      padding: 32px 0;
       text-align: center;
       color: #8295ad;
       font-size: 13px;
-      line-height: 1.8;
+      line-height: 1.9;
     }
 
-    @media (max-width: 800px) {
-      .grade {
+    footer strong {
+      color: white;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #16c96b;
+      color: white;
+      font-size: 27px;
+      box-shadow: 0 0 22px rgba(22, 201, 107, .45);
+    }
+
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 75px;
+      }
+
+      .hero-copy {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .visual {
+        min-height: 330px;
+      }
+
+      .features {
         grid-template-columns: repeat(2, 1fr);
       }
-
-      nav {
-        gap: 13px;
-        font-size: 12px;
-      }
-
-      .topo {
-        min-height: 75px;
-      }
     }
 
-    @media (max-width: 520px) {
-      .topo {
-        flex-wrap: wrap;
+    @media (max-width: 560px) {
+      .nav {
+        flex-direction: column;
         justify-content: center;
-        padding: 15px 0;
+        padding: 17px 0;
       }
 
       nav {
         width: 100%;
         justify-content: center;
+        flex-wrap: wrap;
+        gap: 17px;
+        font-size: 12px;
       }
 
       .hero {
-        min-height: 500px;
-        padding: 65px 0;
-        text-align: center;
+        min-height: auto;
       }
 
-      .hero p {
-        font-size: 16px;
+      h1 {
+        letter-spacing: -2px;
       }
 
-      .grade,
-      .planos {
+      .features,
+      .plans {
         grid-template-columns: 1fr;
       }
 
-      .secao {
-        padding: 60px 0;
+      .section {
+        padding: 65px 0;
+      }
+
+      .visual {
+        min-height: 290px;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="raios"></div>
+  <div class="lightning"></div>
 
   <header>
-    <div class="container topo">
-      <a href="#inicio" class="logo" aria-label="WPlay Entretenimento">
-        <span><span class="w">W</span><span class="play">Play</span></span>
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="WPlay Entretenimento">
+        <span class="brand-main">
+          <span class="brand-w">W</span><span class="brand-play">Play</span>
+          <span class="play-mark">▷</span>
+        </span>
         <small>ENTRETENIMENTO</small>
       </a>
 
-      <nav>
+      <nav aria-label="Menu principal">
         <a href="#inicio">Início</a>
-        <a href="#conteudo">Conteúdo</a>
+        <a href="#experiencia">Experiência</a>
         <a href="#planos">Planos</a>
         <a href="#contato">Contato</a>
       </nav>
@@ -367,113 +511,120 @@
   </header>
 
   <main>
-    <section class="hero container" id="inicio">
-      <div class="hero-conteudo">
-        <div class="etiqueta">WPLAY ENTRETENIMENTO</div>
-
+    <section class="container hero" id="inicio">
+      <div>
+        <div class="tag">WPLAY ENTRETENIMENTO</div>
         <h1>
           Seu entretenimento
           <span>começa aqui.</span>
         </h1>
-
-        <p>
-          Uma experiência de entretenimento para aproveitar seus
-          momentos favoritos com praticidade e qualidade.
+        <p class="hero-copy">
+          Uma nova experiência para aproveitar seus momentos favoritos.
+          Entre em contato e conheça as opções da WPlay Entretenimento.
         </p>
 
-        <a class="botao"
-           href="https://wa.me/5584999211742"
-           target="_blank"
-           rel="noopener">
-          Fale conosco pelo WhatsApp
-        </a>
+        <div class="hero-actions">
+          <a class="button"
+             href="https://wa.me/5584999211742"
+             target="_blank" rel="noopener">
+            Falar pelo WhatsApp
+          </a>
+          <a class="button button-outline" href="#experiencia">
+            Conhecer
+          </a>
+        </div>
+      </div>
+
+      <div class="visual" aria-hidden="true">
+        <div class="energy-ring">
+          <div class="energy-core">
+            <div><span>W</span>Play<br>ENTRETENIMENTO</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="secao container" id="conteudo">
-      <div class="titulo-secao">
-        <h2>Um mundo de <span>entretenimento</span></h2>
-        <p>Escolha o que combina com seu momento.</p>
+    <section class="section container" id="experiencia">
+      <div class="section-heading">
+        <div class="mini">DESCUBRA A EXPERIÊNCIA</div>
+        <h2>Entretenimento <span>para todos os momentos</span></h2>
+        <p>Um espaço pensado para você aproveitar muito mais.</p>
       </div>
 
-      <div class="grade">
-        <article class="card">
-          <div class="icone">📺</div>
+      <div class="features">
+        <article class="feature">
+          <div class="feature-icon">📺</div>
           <h3>Canais ao vivo</h3>
-          <p>Entretenimento para acompanhar seus programas favoritos.</p>
+          <p>Opções de programação para acompanhar seus momentos favoritos.</p>
         </article>
 
-        <article class="card">
-          <div class="icone">🎬</div>
+        <article class="feature">
+          <div class="feature-icon">🎬</div>
           <h3>Filmes</h3>
-          <p>Momentos especiais para assistir e aproveitar.</p>
+          <p>Mais diversão para curtir seus momentos de descanso.</p>
         </article>
 
-        <article class="card">
-          <div class="icone">🍿</div>
+        <article class="feature">
+          <div class="feature-icon">🍿</div>
           <h3>Séries</h3>
-          <p>Histórias e diversão para todos os momentos.</p>
+          <p>Histórias e entretenimento para aproveitar quando quiser.</p>
         </article>
 
-        <article class="card">
-          <div class="icone">⚽</div>
+        <article class="feature">
+          <div class="feature-icon">⚡</div>
           <h3>Esportes</h3>
-          <p>Mais emoção para acompanhar suas partidas favoritas.</p>
+          <p>Mais emoção para acompanhar suas modalidades favoritas.</p>
         </article>
       </div>
     </section>
 
-    <section class="secao container" id="planos">
-      <div class="titulo-secao">
-        <h2>Conheça nossos <span>planos</span></h2>
-        <p>Entre em contato e consulte as opções disponíveis.</p>
+    <section class="section container" id="planos">
+      <div class="section-heading">
+        <div class="mini">ESCOLHA SUA OPÇÃO</div>
+        <h2>Nossos <span>planos</span></h2>
+        <p>Consulte pelo WhatsApp as opções e condições disponíveis.</p>
       </div>
 
-      <div class="planos">
-        <article class="plano">
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-label">OPÇÃO INDIVIDUAL</div>
           <h3>Um acesso</h3>
-          <p>
-            Uma opção prática para aproveitar seu entretenimento
-            em um dispositivo.
-          </p>
-          <a class="botao"
-             href="https://wa.me/5584999211742?text=Ol%C3%A1!%20Quero%20saber%20sobre%20o%20plano%20de%20um%20acesso."
-             target="_blank"
-             rel="noopener">
-            Consultar plano
+          <p>Consulte as condições para utilizar em um dispositivo.</p>
+          <a class="button"
+             href="https://wa.me/5584999211742?text=Ol%C3%A1%21%20Quero%20consultar%20o%20plano%20de%20um%20acesso."
+             target="_blank" rel="noopener">
+            Consultar agora
           </a>
         </article>
 
-        <article class="plano destaque">
+        <article class="plan highlight">
+          <div class="plan-label">MAIS POSSIBILIDADES</div>
           <h3>Mais acessos</h3>
-          <p>
-            Consulte as opções disponíveis para utilizar
-            em mais dispositivos.
-          </p>
-          <a class="botao"
-             href="https://wa.me/5584999211742?text=Ol%C3%A1!%20Quero%20conhecer%20os%20planos%20com%20mais%20acessos."
-             target="_blank"
-             rel="noopener">
+          <p>Consulte as opções para utilizar em mais dispositivos.</p>
+          <a class="button"
+             href="https://wa.me/5584999211742?text=Ol%C3%A1%21%20Quero%20consultar%20os%20planos%20com%20mais%20acessos."
+             target="_blank" rel="noopener">
             Consultar opções
           </a>
         </article>
       </div>
     </section>
 
-    <section class="secao container" id="contato">
-      <div class="contato">
-        <h2>Vamos conversar?</h2>
-        <p>
-          Tire suas dúvidas e conheça as opções da
-          WPlay Entretenimento.
-        </p>
-
-        <a class="botao"
-           href="https://wa.me/5584999211742"
-           target="_blank"
-           rel="noopener">
-          Chamar no WhatsApp
-        </a>
+    <section class="section container" id="contato">
+      <div class="contact-box">
+        <div class="section-heading">
+          <div class="mini">FALE COM A WPLAY</div>
+          <h2>Pronto para conhecer?</h2>
+          <p>
+            Nossa equipe está disponível para tirar suas dúvidas
+            e apresentar as opções.
+          </p>
+          <a class="button"
+             href="https://wa.me/5584999211742"
+             target="_blank" rel="noopener">
+            Chamar no WhatsApp
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -485,5 +636,10 @@
       <p>© 2026 WPlay Entretenimento. Todos os direitos reservados.</p>
     </div>
   </footer>
+
+  <a class="whatsapp-float"
+     href="https://wa.me/5584999211742"
+     target="_blank" rel="noopener"
+     aria-label="Fale conosco pelo WhatsApp">✆</a>
 </body>
 </html>
